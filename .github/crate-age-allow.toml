@@ -8,3 +8,8 @@
 name = "webpki-root-certs"
 version = "1.0.10"
 reason = "Oldest release without RUSTSEC-2026-0383"
+
+[[allow]]
+name = "serde_json"
+version = "1.0.157"
+reason = "Oldest release fixing RUSTSEC-2026-0649 and RUSTSEC-2026-0650."
