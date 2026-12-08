@@ -558,6 +558,10 @@ version = "1.0.10"
 reason = "Oldest release without RUSTSEC-2026-0383"
 ```
 
+The maintainer also approved `pin-project-lite` 0.2.19 for its upstream
+soundness fix after all older compatible releases were yanked. The checker
+accepts that report for this version only.
+
 An entry covers that exact version only. Once its version leaves `Cargo.lock`
 the entry is stale and fails the check, so it is removed with the update that
 replaces the crate. To run the check locally on the working tree against `main`,

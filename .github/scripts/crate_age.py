@@ -4,7 +4,8 @@ Compares the registry packages in Cargo.lock at a base revision with the working
 tree (or a head revision). Every crates.io version that is new or changed is looked
 up on crates.io, and one published less than 7 days ago fails the check unless
 .github/crate-age-allow.toml lists that exact version with the RUSTSEC or GitHub
-(GHSA) advisory it fixes. An allow-list entry whose version is no longer in Cargo.lock is stale and
+(GHSA) advisory it fixes (or the one upstream report in APPROVED_UPSTREAM_REPORTS).
+An allow-list entry whose version is no longer in Cargo.lock is stale and
 fails the check too. With --head, Cargo.lock and the allow-list are both read at
 that revision; with --no-base, every version counts as new.
 
@@ -64,6 +65,13 @@ class Crate:
     def __str__(self) -> str:
         """Return e.g. `serde 1.0.1`."""
         return f"{self.name} {self.version}"
+
+
+# This exact version was approved based on the upstream soundness report
+# after all older compatible releases were yanked.
+APPROVED_UPSTREAM_REPORTS = {
+    Crate("pin-project-lite", "0.2.19"): "https://github.com/taiki-e/pin-project-lite/issues/100",
+}
 
 
 Lookup = Callable[[Crate], datetime]
@@ -133,7 +141,10 @@ def load_allow_list(text: str) -> dict[Crate, str]:
             raise ValueError(msg)
         crate = _crate(entry["name"], entry["version"])
         reason = entry["reason"]
-        if not isinstance(reason, str) or not ADVISORY.search(reason):
+        report = APPROVED_UPSTREAM_REPORTS.get(crate)
+        if not isinstance(reason, str) or not (
+            ADVISORY.search(reason) or (report is not None and reason.endswith(report))
+        ):
             msg = (
                 f"allow-list: the reason for {crate} must name the advisory it fixes "
                 "(RUSTSEC-... or GHSA-...)"
