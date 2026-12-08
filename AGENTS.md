@@ -60,8 +60,9 @@ Rules:
   forbidden. Do not silence a lint; if one truly does not apply, lift it on
   the smallest item with `#[expect(...)]` or `#[allow(...)]` and a comment or
   `reason` that says why.
-- **Tests first.** Every behaviour change comes with a test. No test or CI job
-  talks to Peloton: mock upstream with `wiremock` and reuse the helpers in
+- **Tests.** A change with logic comes with a test, and a bug fix starts with a
+  failing test. There is no coverage target. No test or CI job talks to
+  Peloton: mock upstream with `wiremock` and reuse the helpers in
   `crates/peloton-relay-test-support`.
 - **HTTP clients** are built only with `peloton::tls::client_builder()`;
   `clippy.toml` forbids the reqwest constructors.
@@ -89,7 +90,7 @@ Work in this repository is tracked with [beads](https://github.com/gastownhall/b
 
 - `bd prime` loads the workflow; `bd ready` lists work with no blockers.
 - Create a bead before starting work, claim it (`bd update <id> --claim`) and close it when the change merges.
-- No markdown TODO lists or memory files: use beads, and `bd remember` for durable project knowledge.
+- No markdown TODO lists: tasks are beads.
 - GitHub issues stay open for reports from outside the project. Each one is triaged into a bead that links it.
 
 The database runs as a local Dolt server that `bd` starts on demand. Its data lives in `.beads/` in the main checkout and is never committed: worktrees use the main checkout's database.
