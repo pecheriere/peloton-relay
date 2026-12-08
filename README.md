@@ -547,9 +547,9 @@ check rather than skipping the crate. The release workflow runs the same check
 against the previous release tag (or against nothing for the first release), so
 a tag never ships a version that skipped it, even one pushed straight to `main`.
 
-The one exception is the oldest release that fixes a security advisory. List it
-in [`.github/crate-age-allow.toml`](.github/crate-age-allow.toml), one entry per
-crate version, with a reason that names the advisory (RUSTSEC or GHSA):
+The standard exception is the oldest release that fixes a security advisory. List
+it in [`.github/crate-age-allow.toml`](.github/crate-age-allow.toml), one entry
+per crate version, with a reason that names the advisory (RUSTSEC or GHSA):
 
 ```toml
 [[allow]]
